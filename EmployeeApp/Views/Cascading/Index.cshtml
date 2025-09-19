@@ -1,0 +1,43 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<h2>View Data</h2>
+
+
+<div class="container">
+
+    <div class="card border-primary">
+        <div class="card-header fw-bold border-primary">
+           Select Countries
+        </div>
+
+        <div class="col-10 offset-1">
+            <form action="/" method="post">
+                <div class="mb-2">
+                    <label>Country</label>
+                    <select id="country" class="form-control">
+                    </select>
+
+                    <div class="mb-2">
+                        <label>State</label>
+                        <select id="state" class="form-control">
+                        </select>
+                    </div>
+
+                    <div class="mb-2">
+                        <label>City</label>
+                        <select id="city" class="form-control">
+                        </select>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/js/cascadingddl.js"></script>

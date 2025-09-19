@@ -1,0 +1,102 @@
+﻿
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model EmployeeApp.Models.Entities.Employee
+
+<h1>@EmployeeApp.Resources.SharedResources.edit @EmployeeApp.Resources.SharedResources.employees</h1>
+
+@if (Model is null)
+{
+    <p>@EmployeeApp.Resources.SharedResources.noemp</p>
+}
+else
+{
+    <form method="post">
+
+        <div class="mt-3">
+            <label class="form-label">@EmployeeApp.Resources.SharedResources.Id</label>
+            <input type="text" class="form-control" asp-for="Id" readonly />
+        </div>
+
+        <div class="mt-3">
+            <label class="form-label">@EmployeeApp.Resources.SharedResources.Name</label>
+            <input type="text" class="form-control" asp-for="Name" required />
+        </div>
+
+        <div class="mt-3">
+            <label class="form-label">@EmployeeApp.Resources.SharedResources.dob</label>
+            <input type="date" class="form-control" asp-for="Dob" required />
+        </div>
+
+        <div class="mt-3">
+            <label class="form-label d-block">@EmployeeApp.Resources.SharedResources.Gender</label>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="gender" id="genderMale" value="Male" asp-for="Gender" />
+                <label class="form-check-label" for="genderMale">Male</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="gender" id="genderFemale" value="Female" asp-for="Gender" />
+                <label class="form-check-label" for="genderFemale">Female</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="gender" id="genderOther" value="Other" asp-for="Gender" />
+                <label class="form-check-label" for="genderOther">Other</label>
+            </div>
+        </div>
+
+        <div class="mt-3">
+            @foreach (var lang in new[] { "English", "Marathi", "Hindi" })
+            {
+                <div class="form-check">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="Language"
+                           value="@lang"
+                           id="@lang"
+                           @(Model?.Language != null && Model.Language.Contains(lang) ? "checked" : "") />
+
+                    <label class="form-check-label" for="@lang">@lang</label>
+                </div>
+            }
+        </div>
+
+        <input type="hidden" id="selectedCountry" value="@Model.Country" />
+        <input type="hidden" id="selectedState" value="@Model.State" />
+        <input type="hidden" id="selectedCity" value="@Model.City" />
+
+        <div class="mb-2">
+            <label>@EmployeeApp.Resources.SharedResources.Country</label>
+            <select id="country" class="form-control" asp-for="Country" name="CountryId"></select>
+            <input type="hidden" id="countryName" name="Country" />
+        </div>
+
+        <div class="mb-2">
+            <label>@EmployeeApp.Resources.SharedResources.State</label>
+            <select id="state" class="form-control" asp-for="State" name="StateId"></select>
+            <input type="hidden" id="StateName" name="State" />
+        </div>
+
+        <div class="mb-2">
+            <label>@EmployeeApp.Resources.SharedResources.City</label>
+            <select id="city" class="form-control" asp-for="City" name="CityId"></select>
+            <input type="hidden" id="CityName" name="City" />
+        </div>
+
+        <div class="mt-3">
+            <button type="submit" class="btn btn-primary">@EmployeeApp.Resources.SharedResources.save</button>
+            <button type="submit" class="btn btn-danger" asp-action="Delete" asp-controller="Employees">@EmployeeApp.Resources.SharedResources.delete</button>
+        </div>
+    </form>
+}
+
+
+
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/cascadingDDL.js"></script>
+}

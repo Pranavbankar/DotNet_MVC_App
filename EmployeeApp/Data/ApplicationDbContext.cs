@@ -1,0 +1,14 @@
+﻿using EmployeeApp.Models.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace EmployeeApp.Data
+{
+    public class ApplicationDbContext:DbContext
+    {
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options): base(options) 
+        {
+        }
+
+        public DbSet<Employee> Employees { get; set; }
+    }
+}
